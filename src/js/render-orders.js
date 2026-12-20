@@ -4,8 +4,23 @@ const ordersList = document.querySelector('.js-orders');
 
 export function renderOrders(orders) {
   // Створіть картки через map() і join('').
+  const markup = orders
+    .map(
+      ({ id, customer, product, quantity, status }) => `<li class="order-card">
+  <h2>${customer}</h2>
+  <p>Товар: ${product}</p>
+  <p>Кількість: ${quantity}</p>
+  <p>Статус: ${status}</p>
+  <button class="js-check-order" type="button" data-id="${id}" ${status !== 'new' ? 'disabled' : ''}>Перевірити</button>
+</li>`
+    )
+    .join('');
+
+  ordersList.innerHTML = markup;
   // Додайте disabled кнопкам, якщо status !== 'new'.
   // Запишіть розмітку в ordersList.innerHTML.
 }
 
 // Викличте renderOrders() для масиву orders.
+
+renderOrders(orders);
