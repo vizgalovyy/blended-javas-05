@@ -37,13 +37,14 @@ export function loadOrders() {
   // Отримайте дані зі сховища.
   // Якщо їх немає, поверніть [].
   // Виконайте JSON.parse() у try, а в catch поверніть [].
-  const savedjson = localStorage.getItem(STORAGE_KEY);
+  const savedJson = localStorage.getItem(STORAGE_KEY);
 
-  if (savedjson) {
+  if (!savedJson) {
     return [];
   }
   try {
-    return JSON.parse(savedjson);
+    const parsed = JSON.parse(savedJson);
+    return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
   }
